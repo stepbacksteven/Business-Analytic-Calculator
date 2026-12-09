@@ -44,14 +44,15 @@ export default function App(){
    sales.filter(s=>s.status==="Paid").forEach(s=>{const v=map.get(s.date)!;v.revenue+=s.amount;});
    expenses.forEach(e=>{const v=map.get(e.date)!;v.expenses+=e.amount;});
    if(!map.size){if(business&&((business.openingRevenue||0)>0||(business.openingExpenses||0)>0))return [{date:"Starting",revenue:business.openingRevenue,expenses:business.openingExpenses}];return [{date:"No transactions",revenue:0,expenses:0}];}
-   const points=[...map.values()].sort((a,b)=>a.date.localeCompare(b.date)).slice(-14).map(v=>({...v,date:new Date(v.date+"T12:00:00").toLocaleDateString("en-CA",{month:"short",day:"numeric"})}));
+   let runningRevenue=business?.openingRevenue||0;let runningExpenses=business?.openingExpenses||0;
+   const points=[...map.values()].sort((a,b)=>a.date.localeCompare(b.date)).slice(-14).map(v=>{runningRevenue+=v.revenue;runningExpenses+=v.expenses;return {date:new Date(v.date+"T12:00:00").toLocaleDateString("en-CA",{month:"short",day:"numeric"}),revenue:runningRevenue,expenses:runningExpenses};});
    if(business && ((business.openingRevenue||0)>0||(business.openingExpenses||0)>0))points.unshift({date:"Starting",revenue:business.openingRevenue,expenses:business.openingExpenses});
    return points;
  },[sales,expenses,business]);
  const nav=[{label:"Overview",icon:LayoutDashboard},{label:"Sales",icon:ShoppingBag},{label:"Expenses",icon:Wallet},{label:"Customers",icon:Users},{label:"Services",icon:Settings}];
  function finishSetup(e:React.FormEvent){e.preventDefault();if(!setup.name.trim())return;setBusiness({name:setup.name.trim(),openingRevenue:Number(setup.revenue)||0,openingExpenses:Number(setup.expenses)||0,services:setup.services.split(",").map(s=>s.trim()).filter(Boolean).map((name,i)=>({id:Date.now()+i,name,price:0,hasAddons:false,addons:[]}))});notify("Business workspace created");}
  function addSale(e:React.FormEvent){e.preventDefault();const amount=Number(saleForm.amount),name=saleForm.customer;if(!name||!saleForm.item.trim()||amount<=0)return;
-   setSales(prev=>[{id:Date.now(),date:saleForm.date,customer:name,item:saleForm.item.trim(),amount,status:saleForm.status},...prev]);
+   setSales(prev=>[{id:Date.now(),date:saleForm.date,customer:name,item:saleForm.item.trim()+(saleForm.addons.length&&saleForm.serviceId?" + "+(business?.services.find(x=>String(x.id)===saleForm.serviceId)?.addons.filter((_,i)=>saleForm.addons.includes(i)).map(a=>a.name).join(" + ")||""):""),amount,status:saleForm.status},...prev]);
    setCustomers(prev=>{if(name==="N/A")return prev;const found=prev.find(c=>c.name.toLowerCase()===name.toLowerCase());if(found)return prev.map(c=>c.id===found.id?{...c,orders:c.orders+1,spent:c.spent+(saleForm.status==="Paid"?amount:0)}:c);return [{id:Date.now()+1,name,email:"",source:"Not specified",orders:1,spent:saleForm.status==="Paid"?amount:0},...prev];});
    setSaleForm({customer:"",serviceId:"",item:"",amount:"",date:today(),addons:[],status:"Paid"});setShowSale(false);notify("Sale added and dashboard updated");}
  function addExpense(e:React.FormEvent){e.preventDefault();const amount=Number(expenseForm.amount);if(!expenseForm.note.trim()||amount<=0)return;setExpenses(prev=>[{id:Date.now(),date:expenseForm.date,category:expenseForm.category,note:expenseForm.note.trim(),amount},...prev]);setExpenseForm({category:"Supplies",note:"",amount:"",date:today()});setShowExpense(false);notify("Expense added and totals updated");}
