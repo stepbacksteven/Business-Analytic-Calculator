@@ -45,9 +45,10 @@ export default function App(){
    expenses.forEach(e=>{const v=map.get(e.date)!;v.expenses+=e.amount;});
    if(!map.size){if(business&&((business.openingRevenue||0)>0||(business.openingExpenses||0)>0))return [{date:"Starting",revenue:business.openingRevenue,expenses:business.openingExpenses}];return [{date:"No transactions",revenue:0,expenses:0}];}
    let runningRevenue=business?.openingRevenue||0;let runningExpenses=business?.openingExpenses||0;
-   const points=[...map.values()].sort((a,b)=>a.date.localeCompare(b.date)).slice(-14).map(v=>{runningRevenue+=v.revenue;runningExpenses+=v.expenses;return {date:new Date(v.date+"T12:00:00").toLocaleDateString("en-CA",{month:"short",day:"numeric"}),revenue:runningRevenue,expenses:runningExpenses};});
-   if(business && ((business.openingRevenue||0)>0||(business.openingExpenses||0)>0))points.unshift({date:"Starting",revenue:business.openingRevenue,expenses:business.openingExpenses});
-   return points;
+   const points=[...map.values()].sort((a,b)=>a.date.localeCompare(b.date)).map(v=>{runningRevenue+=v.revenue;runningExpenses+=v.expenses;return {date:new Date(v.date+"T12:00:00").toLocaleDateString("en-CA",{month:"short",day:"numeric"}),revenue:runningRevenue,expenses:runningExpenses};});
+   const visiblePoints=points.slice(-14);
+   if(business && ((business.openingRevenue||0)>0||(business.openingExpenses||0)>0))visiblePoints.unshift({date:"Starting",revenue:business.openingRevenue,expenses:business.openingExpenses});
+   return visiblePoints;
  },[sales,expenses,business]);
  const nav=[{label:"Overview",icon:LayoutDashboard},{label:"Sales",icon:ShoppingBag},{label:"Expenses",icon:Wallet},{label:"Customers",icon:Users},{label:"Services",icon:Settings}];
  function finishSetup(e:React.FormEvent){e.preventDefault();if(!setup.name.trim())return;setBusiness({name:setup.name.trim(),openingRevenue:Number(setup.revenue)||0,openingExpenses:Number(setup.expenses)||0,services:setup.services.split(",").map(s=>s.trim()).filter(Boolean).map((name,i)=>({id:Date.now()+i,name,price:0,hasAddons:false,addons:[]}))});notify("Business workspace created");}
