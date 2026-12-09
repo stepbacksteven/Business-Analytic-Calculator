@@ -2,15 +2,30 @@
 
 A responsive small-business analytics dashboard built with React, TypeScript, Vite, Recharts, and Lucide icons.
 
-## Project files
+## Open the app
 
-Download `business-analytic-calculator.zip` from this repository and extract it to access the complete application source.
+Once GitHub Pages finishes its first deployment, open:
+
+https://stepbacksteven.github.io/Business-Analytic-Calculator/
+
+In Chrome, click the install icon in the address bar, or open the three-dot menu and choose **Cast, save, and share > Install page as app** (the wording may vary). The app will then open in its own desktop window.
+
+On the first setup only, open the repository's **Settings > Pages** page and set **Build and deployment > Source** to **GitHub Actions**. The included workflow builds and publishes the app automatically whenever you push changes to the main branch.
 
 ## Run locally
 
 1. Install Node.js LTS.
-2. Run `npm install` in the extracted project folder.
-3. Run `npm run dev`.
-4. Open the local URL printed by Vite.
+2. Open this folder in a terminal.
+3. Run `npm install`.
+4. Run `npm run dev`.
+5. Open the local URL printed by Vite.
 
-The app currently uses sample data and browser localStorage. It does not include user accounts, cloud sync, a database, or payment processing.
+## Tech stack
+
+- React and TypeScript
+- Vite
+- Recharts
+- Lucide React
+- GitHub Pages deployment
+
+The app currently uses sample data and browser localStorage. It does not include user accounts, cloud sync, a database, or payment processing. Your browser data stays on that device and does not automatically sync to other devices.
