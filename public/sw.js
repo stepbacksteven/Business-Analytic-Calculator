@@ -1,20 +1,40 @@
-const CACHE_NAME = "business-analytic-calculator-v2";
+const CACHE_NAME = "business-analytic-calculator-v3";
 const APP_ROOT = new URL("./", self.registration.scope).toString();
+
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.add(APP_ROOT)));
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.add(APP_ROOT))
+  );
   self.skipWaiting();
 });
+
 self.addEventListener("activate", (event) => {
-  event.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key)))));
-  self.clients.claim();
+  event.waitUntil(
+    (async () => {
+      const keys = await caches.keys();
+      await Promise.all(
+        keys.filter((key) => key.startsWith("business-analytic-calculator-") && key !== CACHE_NAME)
+          .map((key) => caches.delete(key))
+      );
+      await self.clients.claim();
+    })()
+  );
 });
+
 self.addEventListener("fetch", (event) => {
-  if (event.request.method !== "GET" || new URL(event.request.url).origin !== self.location.origin) return;
-  if (event.request.mode === "navigate") {
-    event.respondWith(fetch(event.request).then((response) => {
-      const copy = response.clone();
-      caches.open(CACHE_NAME).then((cache) => cache.put(APP_ROOT, copy));
+  if (event.request.method !== "GET") return;
+  const url = new URL(event.request.url);
+  if (url.origin !== self.location.origin || event.request.mode !== "navigate") return;
+
+  event.respondWith(
+    fetch(event.request, { cache: "no-store" }).then((response) => {
+      if (response.ok) {
+        const copy = response.clone();
+        event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.put(APP_ROOT, copy)));
+      }
       return response;
-    }).catch(() => caches.match(APP_ROOT)));
-  }
+    }).catch(async () => {
+      return (await caches.match(APP_ROOT)) || Response.error();
+    })
+  );
 });
