@@ -28,4 +28,4 @@ On the first setup only, open the repository's **Settings > Pages** page and set
 - Lucide React
 - GitHub Pages deployment
 
-The app currently uses sample data and browser localStorage. It does not include user accounts, cloud sync, a database, or payment processing. Your browser data stays on that device and does not automatically sync to other devices.
+The app starts in a blank testing workspace. Choose **Load sample data to test the dashboard** on the setup screen to see example customers, sales, expenses, and a 20-day cumulative graph. You can also enter your own business information. Data stays in the current session and clears when you refresh or close the page. The app does not include user accounts, cloud sync, a database, or payment processing.
