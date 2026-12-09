@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Activity, ArrowDownRight, ArrowUpRight, BarChart3, CalendarDays, LayoutDashboard, Menu, Plus, Search, Settings, ShoppingBag, Users, Wallet, X, TrendingUp, ReceiptText, Pencil, Trash2, Building2 } from "lucide-react";
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis, PieChart, Pie, Cell, Legend, BarChart, Bar } from "recharts";
 
-type Sale = { id:number; date:string; customer:string; item:string; amount:number; status:"Paid"|"Pending" };
+type Sale = { id:number; date:string; customer:string; item:string; amount:number; status:"Paid"|"Pending"; serviceId?:number };
 type Expense = { id:number; date:string; category:string; note:string; amount:number; serviceId?:number };
 type RecurringExpense = { id:number; category:string; note:string; amount:number; frequency:"Weekly"|"Monthly"|"Yearly"; nextDate:string; serviceId?:number };
 type Customer = { id:number; name:string; email:string; source:string; spent:number; orders:number };
