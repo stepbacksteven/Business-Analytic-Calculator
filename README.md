@@ -28,4 +28,4 @@ On the first setup only, open the repository's **Settings > Pages** page and set
 - Lucide React
 - GitHub Pages deployment
 
-The app starts in a blank testing workspace. Choose **Load sample data to test the dashboard** on the setup screen to see example customers, sales, expenses, and a 20-day cumulative graph. You can also enter your own business information. Data stays in the current session and clears when you refresh or close the page. The app does not include user accounts, cloud sync, a database, or payment processing.
+The app starts with a business setup screen. Enter your business details to create a workspace. Information currently stays in the active browser session and clears when the page refreshes or closes. The app does not yet include persistent storage, user accounts, cloud sync, a database, or payment processing.
