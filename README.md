@@ -1,24 +1,37 @@
 # Business Analytic Calculator
 
-A responsive small-business analytics dashboard built with React, TypeScript, Vite, Recharts, and Lucide icons.
+A small-business management and analytics dashboard built with React, TypeScript, Vite, Recharts, and Lucide icons.
 
 ## Open the app
 
-Once GitHub Pages finishes its first deployment, open:
-
 https://stepbacksteven.github.io/Business-Analytic-Calculator/
 
-In Chrome, click the install icon in the address bar, or open the three-dot menu and choose **Cast, save, and share > Install page as app** (the wording may vary). The app will then open in its own desktop window.
+GitHub Actions builds and publishes the app when changes are pushed to main. GitHub Pages must use GitHub Actions as its deployment source.
 
-On the first setup only, open the repository's **Settings > Pages** page and set **Build and deployment > Source** to **GitHub Actions**. The included workflow builds and publishes the app automatically whenever you push changes to the main branch.
+## Features
+
+- Multiple business workspaces with separate records
+- Automatic local browser storage and backup import/export
+- Revenue, expenses, profit, and break-even tracking
+- Revenue forecast based on the previous 30 calendar days
+- Best-customer and best-selling-service rankings
+- Customer profiles, lifetime value, and customer notes
+- Sales, payment status, services, add-ons, and recurring expenses
+- Monthly performance reports and expense category charts
+- CSV sales export
+
+## Data storage
+
+This static GitHub Pages version stores data in the browser profile on the current device. It survives refreshes and browser restarts, but it does not create user accounts or sync data between devices. Clearing browser data can remove saved workspaces. Export backups regularly and keep them somewhere safe.
+
+Multi-device access, team accounts, and server-side backups require a backend with authentication and a database.
 
 ## Run locally
 
 1. Install Node.js LTS.
-2. Open this folder in a terminal.
-3. Run `npm install`.
-4. Run `npm run dev`.
-5. Open the local URL printed by Vite.
+2. Run npm install.
+3. Run npm run dev.
+4. Open the local URL printed by Vite.
 
 ## Tech stack
 
@@ -27,5 +40,3 @@ On the first setup only, open the repository's **Settings > Pages** page and set
 - Recharts
 - Lucide React
 - GitHub Pages deployment
-
-The app starts with a business setup screen. Enter your business details to create a workspace. Information currently stays in the active browser session and clears when the page refreshes or closes. The app does not yet include persistent storage, user accounts, cloud sync, a database, or payment processing.
