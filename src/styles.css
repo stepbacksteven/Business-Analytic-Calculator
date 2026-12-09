@@ -9,3 +9,20 @@
 
 /* Analytics additions */
 .pie-wrap{height:245px;width:100%;min-width:0;margin-top:10px}.category-total{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #edf0f5;padding-top:13px;font-size:10px;color:#8993a4}.category-total strong{color:#354055;font-size:12px}
+
+/* Release workspace and analytics components */
+.business-switch select{flex:1;min-width:0;width:100%;border:0;outline:0;background:transparent;color:#f1f4fa;font:600 11px 'DM Sans';padding:7px 2px}
+.business-switch option{color:#202a3b}
+.rank-list{display:grid;gap:0;margin-top:12px}
+.rank-row{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid #f0f2f6;min-width:0}
+.rank-row:last-child{border-bottom:0}
+.rank-number{width:23px;height:23px;flex:none;border-radius:7px;background:#f0f1ff;color:#6575e9;display:grid;place-items:center;font-size:10px;font-weight:700}
+.rank-main{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+.rank-main strong{font-size:10px;color:#354055;overflow-wrap:anywhere}
+.rank-main small{font-size:9px;color:#929bad}
+.rank-row>strong{font-size:10px;color:#354055;white-space:nowrap}
+.note-cell{max-width:230px;white-space:normal;line-height:1.5}
+.modal textarea{width:100%;min-height:90px;resize:vertical;border:1px solid #e4e8ef;border-radius:7px;padding:10px 11px;font:11px 'DM Sans';color:#354055}
+.modal textarea:focus{outline:2px solid #dfe3ff;border-color:#7987ed}
+.add-business{margin-bottom:4px}
+@media(max-width:560px){.rank-row{gap:8px}.rank-row>strong{font-size:9px}.note-cell{max-width:140px}}
