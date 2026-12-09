@@ -39,7 +39,9 @@ export default function App(){
    sales.filter(s=>s.status==="Paid").forEach(s=>{const v=map.get(s.date)!;v.revenue+=s.amount;});
    expenses.forEach(e=>{const v=map.get(e.date)!;v.expenses+=e.amount;});
    if(!map.size)return [{date:"No transactions",revenue:0,expenses:0}];
-   const points=[...map.values()].sort((a,b)=>a.date.localeCompare(b.date)).slice(-14).map(v=>({...v,date:new Date(v.date+"T12:00:00").toLocaleDateString("en-CA",{month:"short",day:"numeric"})}));\n   if((business.openingRevenue||0)>0||(business.openingExpenses||0)>0)points.unshift({date:"Starting",revenue:business.openingRevenue,expenses:business.openingExpenses});\n   return points;
+   const points=[...map.values()].sort((a,b)=>a.date.localeCompare(b.date)).slice(-14).map(v=>({...v,date:new Date(v.date+"T12:00:00").toLocaleDateString("en-CA",{month:"short",day:"numeric"})}));
+   if((business.openingRevenue||0)>0||(business.openingExpenses||0)>0)points.unshift({date:"Starting",revenue:business.openingRevenue,expenses:business.openingExpenses});
+   return points;
  },[sales,expenses]);
  const nav=[{label:"Overview",icon:LayoutDashboard},{label:"Sales",icon:ShoppingBag},{label:"Expenses",icon:Wallet},{label:"Customers",icon:Users}];
  function finishSetup(e:React.FormEvent){e.preventDefault();if(!setup.name.trim())return;setBusiness({name:setup.name.trim(),openingRevenue:Number(setup.revenue)||0,openingExpenses:Number(setup.expenses)||0,services:setup.services.split(",").map(s=>s.trim()).filter(Boolean)});notify("Business workspace created");}
