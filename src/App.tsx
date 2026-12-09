@@ -47,7 +47,7 @@ export default function App(){
    let runningRevenue=business?.openingRevenue||0;let runningExpenses=business?.openingExpenses||0;
    const points=[...map.values()].sort((a,b)=>a.date.localeCompare(b.date)).map(v=>{runningRevenue+=v.revenue;runningExpenses+=v.expenses;return {date:new Date(v.date+"T12:00:00").toLocaleDateString("en-CA",{month:"short",day:"numeric"}),revenue:runningRevenue,expenses:runningExpenses};});
    const visiblePoints=points.slice(-14);
-   if(business && ((business.openingRevenue||0)>0||(business.openingExpenses||0)>0))visiblePoints.unshift({date:"Starting",revenue:business.openingRevenue,expenses:business.openingExpenses});
+   if(map.size<=14&&business&&((business.openingRevenue||0)>0||(business.openingExpenses||0)>0))visiblePoints.unshift({date:"Starting",revenue:business.openingRevenue,expenses:business.openingExpenses});
    return visiblePoints;
  },[sales,expenses,business]);
  const nav=[{label:"Overview",icon:LayoutDashboard},{label:"Sales",icon:ShoppingBag},{label:"Expenses",icon:Wallet},{label:"Customers",icon:Users},{label:"Services",icon:Settings}];
