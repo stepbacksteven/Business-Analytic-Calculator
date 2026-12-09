@@ -1,0 +1,12 @@
+{
+  "name": "Business Analytic Calculator",
+  "short_name": "Business Analytics",
+  "description": "Small business sales, expenses and profit dashboard.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f6f7fb",
+  "theme_color": "#111a2b",
+  "icons": [{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]
+}
