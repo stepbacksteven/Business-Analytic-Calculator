@@ -1,4 +1,4 @@
-const CACHE_NAME = "business-analytic-calculator-v1";
+const CACHE_NAME = "business-analytic-calculator-v2";
 const APP_ROOT = new URL("./", self.registration.scope).toString();
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.add(APP_ROOT)));
